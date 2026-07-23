@@ -1,0 +1,30 @@
+@model IEnumerable<SIMTOPIK.Resources.ViewModels.ProdukViewModel>
+
+<div class="d-flex justify-content-between mb-4">
+    <h2>Manajemen Stok Produk</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Tambah Produk</a>
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nama Produk</th>
+            <th>Harga</th>
+            <th>Stok Tersedia</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Nama</td>
+                <td>@item.HargaFormatted</td>
+                <td><span class="badge bg-info">@item.Stok</span></td>
+                <td>
+                    <button class="btn btn-sm btn-warning">Update Stok</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

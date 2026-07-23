@@ -1,0 +1,26 @@
+@model SIMTOPIK.Models.Produk
+
+@{
+    ViewData["Title"] = "Tambah Produk";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Tambah Produk Keripik Baru</h2>
+
+    <form asp-action="Create" method="post" class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <label asp-for="NamaProduk" class="form-label">Nama Produk</label>
+            <input asp-for="NamaProduk" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Harga" class="form-label">Harga (Rp)</label>
+            <input asp-for="Harga" type="number" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Stok" class="form-label">Jumlah Stok</label>
+            <input asp-for="Stok" type="number" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Simpan Produk</button>
+        <a asp-action="Index" class="btn btn-secondary">Batal</a>
+    </form>
+</div>

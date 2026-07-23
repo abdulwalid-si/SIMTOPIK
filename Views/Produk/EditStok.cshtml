@@ -1,0 +1,12 @@
+@model SIMTOPIK.Models.Produk
+
+<h2>Update Stok: @Model.NamaProduk</h2>
+<form asp-action="EditStok" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label>Stok Baru</label>
+        <input name="stok" type="number" class="form-control" value="@Model.Stok" />
+    </div>
+    <button type="submit" class="btn btn-warning">Simpan Perubahan</button>
+    <a asp-action="Manajemen" class="btn btn-secondary">Batal</a>
+</form>
